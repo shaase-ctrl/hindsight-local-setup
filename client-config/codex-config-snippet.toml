@@ -1,0 +1,6 @@
+[mcp_servers.hindsight]
+command = "node"
+args = ["--require", '<USERPROFILE>\.hindsight\local-auth.cjs', '<USERPROFILE>\.hindsight\coding-agents\dist\mcp-server.js']
+
+[mcp_servers.hindsight.env]
+HINDSIGHT_MCP_HARNESS = "codex"

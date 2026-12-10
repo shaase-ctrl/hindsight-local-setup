@@ -1,0 +1,52 @@
+{
+  "_comment": "hooks -> merge into ~/.claude/settings.json \"hooks\"; mcpServers.hindsight -> ~/.claude.json (or: claude mcp add-json hindsight --scope user)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --require \"<USERPROFILE>\\.hindsight\\local-auth.cjs\" \"<USERPROFILE>\\.hindsight\\coding-agents\\dist\\claude-sessionstart-hook.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --require \"<USERPROFILE>\\.hindsight\\local-auth.cjs\" \"<USERPROFILE>\\.hindsight\\coding-agents\\dist\\claude-hook.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --require \"<USERPROFILE>\\.hindsight\\local-auth.cjs\" \"<USERPROFILE>\\.hindsight\\coding-agents\\dist\\claude-stop-hook.js\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "hindsight": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "--require",
+        "<USERPROFILE>\\.hindsight\\local-auth.cjs",
+        "<USERPROFILE>\\.hindsight\\coding-agents\\dist\\mcp-server.js"
+      ],
+      "env": {
+        "HINDSIGHT_MCP_HARNESS": "claude-code"
+      }
+    }
+  }
+}
